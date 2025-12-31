@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# env
+.env
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# build
+/dist
+/build
+
+# vite
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
