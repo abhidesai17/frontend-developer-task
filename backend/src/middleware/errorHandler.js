@@ -1,7 +1,25 @@
 const { ZodError } = require('zod');
+const fs = require('fs');
+const path = require('path');
+
+function appendServerLog(message) {
+  const filePath = path.resolve(__dirname, '..', '..', '..', 'logs', 'server.log');
+  const line = `[${new Date().toISOString()}] ${message}\n`;
+  try {
+    fs.appendFile(filePath, line, { encoding: 'utf8' }, () => {});
+  } catch {
+    // ignore logging errors
+  }
+}
 
 function errorHandler(err, req, res, next) {
   const isProd = process.env.NODE_ENV === 'production';
+
+  appendServerLog(
+    `ERROR ${req.method} ${req.originalUrl} status=${err && err.statusCode ? err.statusCode : 'n/a'} message=${
+      err && err.message ? err.message : 'Unknown error'
+    }`
+  );
 
   if (err instanceof ZodError) {
     return res.status(400).json({
